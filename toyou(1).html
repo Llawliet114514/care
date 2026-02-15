@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐴 马年 · 关心予你</title>
+  <!-- Font Awesome 6 (免费版) 用于清新图标，无过多心形，保持关心感 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #fff2e0 0%, #ffe4d6 100%);
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      /* 极淡的马蹄纹点缀，不抢眼但应景 */
+      background-image: url('data:image/svg+xml;utf8,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" opacity="0.03"><path d="M22 30 Q30 18 38 30 Q30 42 22 30 Z" fill="%238b5a2b" /><circle cx="30" cy="30" r="4" fill="%238b5a2b"/></svg>');
+      background-size: 80px 80px;
+    }
+
+    .card {
+      max-width: 680px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 48px 48px 48px 48px;
+      box-shadow: 0 25px 45px -10px rgba(140, 80, 40, 0.25),
+                  0 0 0 1px rgba(255, 245, 235, 0.6) inset;
+      padding: 2.5rem 2.2rem;
+      transition: all 0.2s ease;
+      border: 1px solid #fffaf2;
+    }
+
+    /* 装饰小元素 —— 温和的奔跑感 */
+    .horse-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      color: #b48b5a;
+      font-size: 2rem;
+    }
+
+    .horse-row i {
+      filter: drop-shadow(0 4px 6px rgba(160, 100, 60, 0.15));
+      transition: transform 0.3s;
+    }
+
+    .horse-row i:hover {
+      transform: translateY(-5px) rotate(3deg);
+    }
+
+    .main-title {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .main-title h1 {
+      font-size: 2.8rem;
+      font-weight: 500;
+      letter-spacing: 4px;
+      color: #6b4a2e;
+      line-height: 1.2;
+      text-shadow: 2px 2px 0 rgba(255, 235, 215, 0.7);
+      margin-bottom: 0.5rem;
+    }
+
+    .main-title h1 i {
+      font-size: 2.4rem;
+      color: #a76f44;
+      margin: 0 0.3rem;
+    }
+
+    .main-title .sub {
+      color: #9f7c5f;
+      font-size: 1.3rem;
+      font-weight: 300;
+      background: #fff4ea;
+      display: inline-block;
+      padding: 0.2rem 2rem;
+      border-radius: 40px;
+      letter-spacing: 2px;
+      box-shadow: 0 2px 8px #edd9c9;
+      border: 1px solid #ffe5d5;
+    }
+
+    /* 称呼 */
+    .greeting {
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: #7b5a3e;
+      margin: 1.8rem 0 0.8rem 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .greeting span {
+      background: #f0dbcd;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-size: 1.3rem;
+      color: #5d3f28;
+      letter-spacing: 0.5px;
+      border: 1px solid #eacbb8;
+    }
+
+    /* 关心正文 */
+    .message {
+      background: #fefaf7;
+      padding: 1.8rem 2rem;
+      border-radius: 32px;
+      box-shadow: 0 8px 0 #e6cfbe, 0 12px 25px -10px #dbbca4;
+      margin: 1.5rem 0 2rem 0;
+      border: 1px solid #f5e1d3;
+    }
+
+    .message p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: #3f2f22;
+      margin-bottom: 1.2rem;
+      font-weight: 400;
+    }
+
+    .message p:last-child {
+      margin-bottom: 0;
+    }
+
+    .message i {
+      color: #b9825a;
+      margin-right: 4px;
+    }
+
+    /* 关心清单 —— 四条温馨提示 */
+    .care-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 2rem 0 1.8rem;
+    }
+
+    .care-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #fff9f3;
+      padding: 0.9rem 1.5rem;
+      border-radius: 60px;
+      box-shadow: 0 3px 10px #efd9cb;
+      border: 1px solid #f7d9c5;
+      transition: all 0.2s;
+    }
+
+    .care-item:hover {
+      transform: translateX(6px);
+      background: #fff2e7;
+      border-color: #ddb699;
+    }
+
+    .care-icon {
+      font-size: 1.9rem;
+      width: 2.8rem;
+      text-align: center;
+      color: #b87c4c;
+    }
+
+    .care-text {
+      font-size: 1.18rem;
+      color: #4b3829;
+      font-weight: 430;
+    }
+
+    .care-text strong {
+      font-weight: 550;
+      color: #7e543a;
+      margin-right: 6px;
+    }
+
+    /* 落款与日期 */
+    .signature {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 2px dashed #e7cbb8;
+      font-size: 1.25rem;
+      color: #836e5a;
+    }
+
+    .signature .name {
+      font-size: 1.8rem;
+      font-weight: 330;
+      font-family: 'KaiTi', '楷体', '华文楷体', cursive;
+      color: #825e40;
+      letter-spacing: 3px;
+      background: #f6e5d9;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+    }
+
+    .signature .date {
+      font-size: 1.1rem;
+      background: #f2e3d8;
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+      color: #6b4d36;
+      font-weight: 350;
+    }
+
+    /* 马蹄铁小图标点缀，无伤大雅 */
+    .meta-deco {
+      display: flex;
+      justify-content: center;
+      gap: 0.4rem 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+      font-size: 1rem;
+      color: #ba9b82;
+      opacity: 0.7;
+    }
+
+    .meta-deco i {
+      font-size: 1.1rem;
+    }
+
+    /* 响应式 */
+    @media (max-width: 500px) {
+      .card { padding: 1.8rem 1.2rem; }
+      .main-title h1 { font-size: 2.2rem; }
+      .greeting { font-size: 1.5rem; flex-wrap: wrap; }
+      .message p { font-size: 1.05rem; }
+      .care-item { padding: 0.7rem 1rem; }
+      .care-text { font-size: 1rem; }
+      .signature { flex-direction: column; align-items: center; gap: 10px; }
+    }
+
+    /* 小马脚印装饰 */
+    .hoof-prints {
+      display: flex;
+      justify-content: center;
+      gap: 0.3rem 0.8rem;
+      color: #ddb9a0;
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      opacity: 0.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- 活泼的马年头饰 —— 没有暧昧红心，只有奔跑的小马 -->
+    <div class="horse-row">
+      <i class="fas fa-horse"></i>
+      <i class="fas fa-horse-head"></i>
+      <i class="fas fa-horse"></i>
+      <i class="fas fa-horse-head"></i>
+      <i class="fas fa-horse"></i>
+    </div>
+
+    <div class="main-title">
+      <h1>
+        <i class="fas fa-horse-head"></i> 丙午  <i class="fas fa-horse-head"></i>
+      </h1>
+      <div class="sub">🐎 2026 马年安康 🐎</div>
+    </div>
+
+    <!-- 问候语 亲切但保持适当距离，仅表关心 -->
+    <div class="greeting">
+      <i class="fas fa-feather" style="color:#c1946e;"></i>
+      <span>给亲爱的你：</span>
+    </div>
+
+    <!-- 核心关心文字 -->
+    <div class="message">
+      <p>
+        <i class="fas fa-quote-left" style="font-size:1rem; opacity:0.6;"></i> 
+        马年奔腾而至，愿你在新的一年里，像旷野上的骏马一样自由、轻盈，奔向所有你喜欢的方向。
+        不过比起飞驰的速度，我更在意你脚下的路是否平坦，沿途的风景是否温暖。
+      </p>
+      <p>
+        所以，请一定要照顾好自己——身体要暖，笑容要真，心里的想法要有人听。
+        工作或学习累了，就停下来歇一歇；天冷加衣，按时吃饭，这些小事是我最真心的挂念。当然，还是希望你学习能够继续努力，争取更大的进步！
+      </p>
+    </div>
+
+    <!-- 关心清单： 四条朴实提醒 无过度暧昧 -->
+    <div class="care-list">
+      <div class="care-item">
+        <div class="care-icon"><i class="fas fa-utensils"></i></div>
+        <div class="care-text"><strong>三餐有时</strong> 再忙也别不吃，吃点好的，别亏待了自己。</div>
+      </div>
+      <div class="care-item">
+        <div class="care-icon"><i class="fas fa-bed"></i></div>
+        <div class="care-text"><strong>夜有好眠</strong> 放下手机，早早躲进被窝，让梦也香甜。</div>
+      </div>
+      <div class="care-item">
+        <div class="care-icon"><i class="fas fa-comment-dots"></i></div>
+        <div class="care-text"><strong>随时倾诉</strong> 开心的、烦恼的，我都在这里，愿意听。</div>
+      </div>
+      <div class="care-item">
+        <div class="care-icon"><i class="fas fa-smile"></i></div>
+        <div class="care-text"><strong>常带笑意</strong> 每一天都值得你用微笑去点亮</div>
+      </div>
+    </div>
+
+    <!-- 再次祝福 简练而温柔 -->
+    <div style="text-align: center; margin: 2rem 0 1rem; font-size: 1.3rem; background: #f0e2d6; padding: 0.6rem; border-radius: 60px; color:#613f28;">
+      <i class="fas fa-leaf" style="margin-right:6px;"></i> 愿你新岁  事事平安，自在如风 <i class="fas fa-leaf" style="margin-left:6px;"></i>
+    </div>
+
+    <!-- 落款 (无过度亲密词汇，只有关心与陪伴) -->
+    <div class="signature">
+      <div class="name">
+        <i class="fas fa-paw" style="font-size:1.2rem;"></i> 关心你的人
+      </div>
+      <div class="date">
+        <i class="far fa-calendar-alt"></i> 2026 · 丙午正月
+      </div>
+    </div>
+
+    <!-- 底部小装饰：马蹄印和草叶，清新自然 -->
+    <div class="meta-deco">
+      <i class="fas fa-horse-head"></i> 
+      <i class="fas fa-grass"></i>  一路有光  <i class="fas fa-grass"></i>
+      <i class="fas fa-horse-head"></i>
+    </div>
+    <div class="hoof-prints">
+      <i class="fas fa-print"></i> <i class="fas fa-print"></i> <i class="fas fa-print"></i> 
+      <span style="margin:0 4px;">🐾</span> 
+      <i class="fas fa-print"></i> <i class="fas fa-print"></i> <i class="fas fa-print"></i>
+    </div>
+  </div>
+</body>
+</html>
